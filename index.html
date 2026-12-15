@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Samir Abou Elnaga — Software, Mobile &amp; Windows Desktop Developer</title>
+  <meta name="description" content="Portfolio of Ahmed Samir Abou Elnaga — Software, Mobile & Windows Desktop Developer (Flutter, C++ WinRT/Win32, C# .NET 8, Python, React) | Maritime & Logistics Tech Specialist | Offline AI Systems." />
+  <meta property="og:title" content="Ahmed Samir Abou Elnaga — Software, Mobile & Windows Desktop Developer" />
+  <meta property="og:description" content="16+ production applications across Windows Desktop, Mobile, Web, Maritime Logistics & 100% Offline AI Systems." />
+  <meta property="og:image" content="assets/banner_og.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #060d1a;
+      --bg-1: #0b1528;
+      --bg-card: rgba(15, 28, 52, 0.72);
+      --bg-card-hover: rgba(20, 38, 70, 0.9);
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text-0: #f1f5f9;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --cyan: #00d4ff;
+      --cyan-2: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-0);
+      color: var(--text-0);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.11), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.07), transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      background-attachment: fixed;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 13, 26, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      display: grid;
+      place-items: center;
+      color: #04101f;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .nav-links a:hover { color: var(--cyan); transition: color .2s; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+      color: #031120;
+      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 30px rgba(0, 212, 255, 0.45); }
+    .btn-ghost {
+      background: rgba(15, 28, 52, 0.85);
+      color: var(--text-0);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 212, 255, 0.1);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #02140e;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    }
+    .btn-sm { padding: 7px 13px; font-size: 0.83rem; border-radius: 9px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 64px 0 42px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .grad-text {
+      background: linear-gradient(95deg, #ffffff 10%, var(--cyan) 58%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cyan-2);
+      margin-bottom: 16px;
+    }
+    .hero-bio {
+      font-size: 1rem;
+      color: var(--text-1);
+      max-width: 650px;
+      margin-bottom: 26px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Portrait Card */
+    .portrait-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .portrait-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(16, 33, 62, 0.92), rgba(7, 17, 34, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: var(--shadow), 0 0 60px rgba(0, 212, 255, 0.12);
+      width: 100%;
+      max-width: 340px;
+    }
+    .avatar-ring {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 18px;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald), #3b82f6);
+      box-shadow: 0 0 36px rgba(0, 212, 255, 0.32);
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      display: block;
+      background: #0f1c34;
+    }
+    .portrait-name { font-size: 1.18rem; font-weight: 800; margin-bottom: 4px; }
+    .portrait-role { font-size: 0.86rem; color: var(--cyan-2); font-weight: 600; margin-bottom: 14px; }
+    .portrait-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      color: #bae6fd;
+    }
+    .chip-green {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+    .chip-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 24px 0 64px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .stat-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-lbl { font-size: 0.86rem; color: var(--text-1); font-weight: 600; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 48px 0; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .sec-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub { color: var(--text-2); font-size: 0.95rem; max-width: 680px; }
+
+    /* ===== PROJECT CONTROLS & GRID ===== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-1);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .18s ease;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+      color: #031120;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 212, 255, 0.25);
+    }
+    .search-box {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 19, 36, 0.9);
+      color: var(--text-0);
+      font-size: 0.88rem;
+      min-width: 240px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      gap: 20px;
+    }
+    .proj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+    .proj-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .proj-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .proj-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .proj-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cat-scorpion { background: rgba(0, 212, 255, 0.14); color: #7dd3fc; border: 1px solid rgba(0, 212, 255, 0.3); }
+    .cat-desktop { background: rgba(167, 139, 250, 0.14); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.3); }
+    .cat-maritime { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .cat-data { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .proj-title { font-size: 1.04rem; font-weight: 800; line-height: 1.35; }
+    .proj-desc { font-size: 0.88rem; color: var(--text-1); flex: 1; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-1);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .proj-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .priv-note { font-size: 0.75rem; color: var(--text-2); }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .svc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .svc-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .svc-ico { font-size: 1.65rem; margin-bottom: 10px; }
+    .svc-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .svc-card p { font-size: 0.87rem; color: var(--text-2); }
+
+    /* ===== EXPERIENCE TIMELINE ===== */
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      position: relative;
+    }
+    .exp-card.current { border-color: rgba(16, 185, 129, 0.45); }
+    .exp-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .exp-role { font-size: 1.12rem; font-weight: 800; color: #fff; }
+    .exp-co { color: var(--cyan-2); font-weight: 700; font-size: 0.95rem; }
+    .exp-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+    }
+    .exp-list {
+      padding-inline-start: 18px;
+      color: var(--text-1);
+      font-size: 0.92rem;
+    }
+    .exp-list li { margin-bottom: 6px; }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .skill-box h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--cyan-2);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* ===== EDUCATION & CERTS ===== */
+    .edu-certs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .edu-card, .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .cert-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .cert-name { font-weight: 700; font-size: 0.93rem; }
+    .cert-issuer { font-size: 0.82rem; color: var(--text-2); }
+
+    /* ===== CONTACT ===== */
+    .contact-panel {
+      background: linear-gradient(135deg, rgba(14, 33, 64, 0.92), rgba(7, 22, 42, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 26px 0 22px;
+    }
+    .c-card {
+      background: rgba(6, 13, 26, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: border-color .2s, transform .2s;
+    }
+    .c-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .c-lbl { font-size: 0.78rem; color: var(--text-2); margin-bottom: 4px; font-weight: 700; }
+    .c-val { font-size: 0.9rem; font-weight: 700; color: #fff; word-break: break-word; direction: ltr; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      text-align: center;
+      color: var(--text-2);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0d1b33;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      inset-inline-end: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 28, 52, 0.9);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+    .modal h3 { font-size: 1.3rem; font-weight: 800; padding-inline-end: 42px; margin-bottom: 10px; }
+    .modal p { color: var(--text-1); font-size: 0.95rem; margin-bottom: 16px; }
+    .modal ul { padding-inline-start: 20px; color: var(--text-1); margin-bottom: 18px; }
+    .modal li { margin-bottom: 7px; font-size: 0.92rem; }
+    .cert-preview-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .edu-certs-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .portrait-wrap { order: -1; }
+    }
+    @media (max-width: 520px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-panel { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot">AA</span>
+        <span data-i18n="brand">Ahmed Abou Elnaga</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#experience" data-i18n="navExp">Experience</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#certifications" data-i18n="navCerts">Certifications</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost btn-sm" type="button">عربي</button>
+        <a href="assets/Ahmed_Samir_Abou_Elnaga_CV.pdf" download class="btn btn-primary btn-sm" data-i18n="btnCV">Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse"></span>
+              <span data-i18n="status">Open to Work · On-site · Hybrid · Remote</span>
+            </div>
+            <h1>
+              <span class="grad-text" data-i18n="heroName">Ahmed Samir Abou Elnaga</span>
+            </h1>
+            <div class="hero-subtitle" data-i18n="heroRole">
+              Software, Mobile &amp; Windows Desktop Developer · Maritime &amp; Logistics Tech · Offline AI Systems
+            </div>
+            <p class="hero-bio" data-i18n="heroBio">
+              I architect and ship production-grade Windows Desktop, Android, iOS Web Portal, and Web applications using Flutter, native C++ (WinRT/Win32), C# (.NET 8 WPF), Python, and React/Node.js — bridging real-world Maritime/Port Logistics operations with fast, hardware-accelerated software that cut manual paperwork by over 60%.
+            </p>
+            <div class="hero-cta">
+              <a href="assets/Ahmed_Samir_Abou_Elnaga_CV.pdf" download class="btn btn-primary">📄 <span data-i18n="btnDownloadCV">Download ATS CV (PDF)</span></a>
+              <a href="#projects" class="btn btn-ghost">🚀 <span data-i18n="btnExplore">Explore 16 Projects</span></a>
+              <a href="https://wa.me/201553555992" target="_blank" rel="noopener" class="btn btn-emerald">💬 <span data-i18n="btnWhatsApp">WhatsApp</span></a>
+              <a href="https://www.linkedin.com/in/ahmed-abou-elnaga-83b057351/" target="_blank" rel="noopener" class="btn btn-ghost">in LinkedIn</a>
+              <a href="https://github.com/ahmedaboelnga80-beep" target="_blank" rel="noopener" class="btn btn-ghost">⌘ GitHub</a>
+            </div>
+            <div class="hero-meta">
+              <span>📍 <strong data-i18n="loc">Port Said, Egypt</strong></span>
+              <span>🎓 <span data-i18n="eduShort">B.Sc. BIS — Raya Academy</span></span>
+              <span>📧 ahmedaboelnga999@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="portrait-wrap">
+            <div class="portrait-card">
+              <div class="avatar-ring">
+                <img src="assets/ahmed_profile.jpg" alt="Ahmed Samir Abou Elnaga" />
+              </div>
+              <div class="portrait-name" data-i18n="cardName">Ahmed Abou Elnaga</div>
+              <div class="portrait-role" data-i18n="cardRole">IT Specialist &amp; Software Developer @ SealandX</div>
+              <div class="portrait-badges">
+                <span class="chip">Flutter &amp; Dart</span>
+                <span class="chip">C++ WinRT/Win32</span>
+                <span class="chip">.NET 8 C#</span>
+                <span class="chip chip-green">Maritime Tech</span>
+                <span class="chip chip-amber">Offline AI &amp; OCR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IMPACT STATS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">16+</div>
+            <div class="stat-lbl" data-i18n="stat1">Production Apps Shipped</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">60%+</div>
+            <div class="stat-lbl" data-i18n="stat2">Manual Paperwork Reduced</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl" data-i18n="stat3">Offline Native AI &amp; OS Engines</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">9+</div>
+            <div class="stat-lbl" data-i18n="stat4">Google Cloud · OpenAI · IBM Certs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow" data-i18n="projEyebrow">FEATURED PORTFOLIO</div>
+            <h2 class="sec-title" data-i18n="projTitle">All 16 Production Projects</h2>
+            <p class="sec-sub" data-i18n="projSub">
+              Click any project to inspect its architecture, engineering highlights, and business impact. Commercial &amp; enterprise source repositories are kept private for IP protection; live demos are available upon request.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="tab-btn active" data-filter="all" data-i18n="tabAll">All (16)</button>
+            <button class="tab-btn" data-filter="scorpion" data-i18n="tabScorpion">Scorpion Suite (5)</button>
+            <button class="tab-btn" data-filter="desktop" data-i18n="tabDesktop">Desktop &amp; Hardware (3)</button>
+            <button class="tab-btn" data-filter="maritime" data-i18n="tabMaritime">Maritime &amp; Port Tech (6)</button>
+            <button class="tab-btn" data-filter="data" data-i18n="tabData">Delivery &amp; Data (2)</button>
+          </div>
+          <input type="search" id="projectSearch" class="search-box" placeholder="Search projects, Flutter, C++, OCR..." />
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow" data-i18n="svcEyebrow">WHAT I DELIVER</div>
+            <h2 class="sec-title" data-i18n="svcTitle">Engineering &amp; Consulting Services</h2>
+          </div>
+        </div>
+        <div class="services-grid">
+          <div class="svc-card">
+            <div class="svc-ico">💻</div>
+            <h3 data-i18n="s1t">Windows Desktop &amp; Native Systems</h3>
+            <p data-i18n="s1d">High-performance offline Windows software using Flutter + C++ (WinRT/Win32 IOCTL), C# (.NET 8 WPF), and Python PyQt6.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-ico">📱</div>
+            <h3 data-i18n="s2t">Cross-Platform Mobile &amp; Web Apps</h3>
+            <p data-i18n="s2d">End-to-end Android, Web Dashboard, and Zero-Install iOS Web Portal applications with Flutter, React.js, Node.js, REST APIs, and Firebase.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-ico">🚢</div>
+            <h3 data-i18n="s3t">Maritime, Port &amp; Logistics Digitization</h3>
+            <p data-i18n="s3d">Container inspection, LCL/Export tracking, ISO 6346 OCR scanning, lashing certificates, cleaning workflows, and courier POD platforms.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-ico">🛡️</div>
+            <h3 data-i18n="s4t">Offline AI, Security &amp; IT Infrastructure</h3>
+            <p data-i18n="s4d">Arabic/English WinRT OCR, AES-256-GCM encryption, automated backup/S.M.A.R.T. health systems, data dashboards, and corporate IT administration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow" data-i18n="expEyebrow">CAREER TIMELINE</div>
+            <h2 class="sec-title" data-i18n="expTitle">Work Experience</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="exp-card current">
+            <div class="exp-head">
+              <div>
+                <div class="exp-role" data-i18n="e1r">IT Specialist &amp; Software Developer</div>
+                <div class="exp-co">SealandX — Port Said, Egypt</div>
+              </div>
+              <span class="exp-date">Mar 2025 – Present</span>
+            </div>
+            <ul class="exp-list">
+              <li data-i18n="e1b1">Architected, developed, and deployed a full suite of customized mobile, desktop, and web applications digitizing maritime depot, container inspection, export, LCL, cleaning, and lashing operations.</li>
+              <li data-i18n="e1b2">Integrated field data collection with Firebase, Google Sheets, and internal databases — automating reporting workflows and reducing manual paperwork by over 60%.</li>
+              <li data-i18n="e1b3">Manage corporate IT infrastructure, internal networks, automated backups, endpoint security, and role-based user access ensuring high operational uptime.</li>
+            </ul>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-head">
+              <div>
+                <div class="exp-role" data-i18n="e2r">Permits &amp; Customs Clearance Manager</div>
+                <div class="exp-co">Global Gas and Energy — Egypt</div>
+              </div>
+              <span class="exp-date">Jan 2024 – Feb 2025</span>
+            </div>
+            <ul class="exp-list">
+              <li data-i18n="e2b1">Directed the permits department end-to-end, overseeing issuance of operational, security, and port regulatory clearances.</li>
+              <li data-i18n="e2b2">Supervised customs clearance operations while enforcing strict compliance with maritime, port authority, and customs regulations.</li>
+              <li data-i18n="e2b3">Coordinated directly with shipping lines, customs authorities, and port agencies to eliminate bottlenecks and expedite cargo release.</li>
+            </ul>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-head">
+              <div>
+                <div class="exp-role" data-i18n="e3r">Software &amp; Accounting Specialist</div>
+                <div class="exp-co">EG Trainers — Egypt</div>
+              </div>
+              <span class="exp-date">Jan 2022 – Dec 2023</span>
+            </div>
+            <ul class="exp-list">
+              <li data-i18n="e3b1">Administered internal business management software and streamlined digital document control workflows.</li>
+              <li data-i18n="e3b2">Built automated Excel financial reporting and data visualization tools supporting management decisions.</li>
+            </ul>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-head">
+              <div>
+                <div class="exp-role" data-i18n="e4r">Accountant</div>
+                <div class="exp-co">Waleed Abd Alhafiz Office — Egypt</div>
+              </div>
+              <span class="exp-date">Jan 2021 – Dec 2021</span>
+            </div>
+            <ul class="exp-list">
+              <li data-i18n="e4b1">Managed accounting ledgers, financial statements, tax filings, and reconciliations using QuickBooks and Microsoft Excel.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow" data-i18n="skEyebrow">TECHNICAL ARSENAL</div>
+            <h2 class="sec-title" data-i18n="skTitle">Technical &amp; Operational Skills</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>⚡ <span data-i18n="sk1">Desktop &amp; Mobile Engineering</span></h3>
+            <div class="skill-pills">
+              <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">C++ (WinRT / Win32)</span><span class="chip">C# (.NET 8 / WPF)</span><span class="chip">React Native</span><span class="chip">Windows Desktop</span><span class="chip">State Management</span><span class="chip">REST APIs</span><span class="chip">UI/UX Design</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>🌐 <span data-i18n="sk2">Web, Backend &amp; Databases</span></h3>
+            <div class="skill-pills">
+              <span class="chip">Python</span><span class="chip">PyQt6</span><span class="chip">FastAPI</span><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Java</span><span class="chip">Firebase</span><span class="chip">SQL / MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLite</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>🧠 <span data-i18n="sk3">Offline AI, Media &amp; Data</span></h3>
+            <div class="skill-pills">
+              <span class="chip chip-amber">WinRT OCR (AR/EN)</span><span class="chip chip-amber">Offline STT / TTS</span><span class="chip chip-amber">Local LLMs (Ollama)</span><span class="chip chip-amber">Generative AI</span><span class="chip chip-amber">Pandas &amp; NumPy</span><span class="chip chip-amber">Advanced Excel</span><span class="chip chip-amber">FFmpeg</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>🔐 <span data-i18n="sk4">Security, Diagnostics &amp; IT Ops</span></h3>
+            <div class="skill-pills">
+              <span class="chip">AES-256-GCM</span><span class="chip">SHA-256</span><span class="chip">Cloudflare Tunnels</span><span class="chip">ADB &amp; AFC</span><span class="chip">S.M.A.R.T. Telemetry</span><span class="chip">Git &amp; GitHub</span><span class="chip">Networking</span><span class="chip">IT Infrastructure</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>🚢 <span data-i18n="sk5">Maritime &amp; Logistics Domain</span></h3>
+            <div class="skill-pills">
+              <span class="chip chip-green">Port &amp; Maritime Permits</span><span class="chip chip-green">Customs Clearance</span><span class="chip chip-green">Container Inspection</span><span class="chip chip-green">Lashing Protocols</span><span class="chip chip-green">Export / LCL Flows</span><span class="chip chip-green">ISO 6346</span><span class="chip chip-green">ERP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow" data-i18n="eduEyebrow">CREDENTIALS</div>
+            <h2 class="sec-title" data-i18n="eduTitle">Education &amp; Verified Certifications</h2>
+          </div>
+        </div>
+
+        <div class="edu-certs-grid">
+          <div class="edu-card">
+            <div class="sec-eyebrow" data-i18n="degLbl">ACADEMIC DEGREE</div>
+            <h3 style="font-size:1.15rem; margin-bottom:6px;" data-i18n="degName">B.Sc. in Administrative Information Systems (BIS)</h3>
+            <div style="color:var(--cyan-2); font-weight:700; margin-bottom:6px;" data-i18n="degSchool">Raya Higher Institute for Management &amp; Foreign Trade (Raya Academy)</div>
+            <div style="color:var(--text-2); font-size:0.9rem; margin-bottom:18px;" data-i18n="degDate">Graduated May 2023 · Egypt</div>
+            <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+            <div class="sec-eyebrow" data-i18n="featCertLbl">FEATURED CREDENTIAL</div>
+            <div style="font-weight:700; margin-bottom:4px;">Google Cloud — Introduction to Generative AI</div>
+            <div style="font-size:0.84rem; color:var(--text-2); margin-bottom:12px;">Credential ID: <code>GC-GENAI-93821047</code> · Dec 2026</div>
+            <button type="button" class="btn btn-primary btn-sm" id="viewCertBtn">🏅 <span data-i18n="btnViewCert">View Certificate Image</span></button>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-item">
+              <div>
+                <div class="cert-name">Introduction to Generative AI</div>
+                <div class="cert-issuer">Google Cloud / Google Skills · Dec 2026 · ID: GC-GENAI-93821047</div>
+              </div>
+              <span class="chip chip-green">Verified</span>
+            </div>
+            <div class="cert-item">
+              <div>
+                <div class="cert-name">Gen AI Agents: Transform Your Organization</div>
+                <div class="cert-issuer">Google Cloud Skills Boost · 2026</div>
+              </div>
+              <span class="chip">Google Cloud</span>
+            </div>
+            <div class="cert-item">
+              <div>
+                <div class="cert-name">Gen AI Apps: Transform Your Work &amp; Navigate the Landscape</div>
+                <div class="cert-issuer">Google Cloud Skills Boost · 2026</div>
+              </div>
+              <span class="chip">Google Cloud</span>
+            </div>
+            <div class="cert-item">
+              <div>
+                <div class="cert-name">AI Foundations – ChatGPT &amp; Prompt Engineering</div>
+                <div class="cert-issuer">OpenAI Academy · 2026</div>
+              </div>
+              <span class="chip chip-amber">OpenAI</span>
+            </div>
+            <div class="cert-item">
+              <div>
+                <div class="cert-name">AI Fundamentals: Foundations for Understanding AI</div>
+                <div class="cert-issuer">IBM SkillsBuild · 2026</div>
+              </div>
+              <span class="chip">IBM</span>
+            </div>
+            <div class="cert-item">
+              <div>
+                <div class="cert-name">Accounting Excel · Data Analysis &amp; Visualization · ICDL · English Diploma (Levels 1–9)</div>
+                <div class="cert-issuer">Ministry of Defense (2023) · ICDL Foundation · Harvest Institute</div>
+              </div>
+              <span class="chip">Core</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="sec-eyebrow" data-i18n="cntEyebrow">LET’S WORK TOGETHER</div>
+          <h2 class="sec-title" style="margin-bottom:10px;" data-i18n="cntTitle">Ready to Build High-Impact Software Together?</h2>
+          <p class="sec-sub" style="margin:0 auto;" data-i18n="cntSub">
+            Open to full-time Software Engineering, Flutter/Desktop Development, Maritime Logistics Tech, and IT/Data Systems roles — as well as specialized consulting projects (On-site, Hybrid, or Remote).
+          </p>
+
+          <div class="contact-cards">
+            <a class="c-card" href="mailto:ahmedaboelnga999@gmail.com">
+              <div class="c-lbl">📧 Email</div>
+              <div class="c-val">ahmedaboelnga999@gmail.com</div>
+            </a>
+            <a class="c-card" href="https://wa.me/201553555992" target="_blank" rel="noopener">
+              <div class="c-lbl">💬 WhatsApp / Mobile</div>
+              <div class="c-val">+20 155 355 5992</div>
+            </a>
+            <a class="c-card" href="tel:+201050292410">
+              <div class="c-lbl">📞 Secondary Mobile</div>
+              <div class="c-val">+20 105 029 2410</div>
+            </a>
+            <a class="c-card" href="https://www.linkedin.com/in/ahmed-abou-elnaga-83b057351/" target="_blank" rel="noopener">
+              <div class="c-lbl">in LinkedIn</div>
+              <div class="c-val">ahmed-abou-elnaga-83b057351</div>
+            </a>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <a href="assets/Ahmed_Samir_Abou_Elnaga_CV.pdf" download class="btn btn-primary">📄 <span data-i18n="btnDownloadCV2">Download Final ATS CV (PDF)</span></a>
+            <a href="https://github.com/ahmedaboelnga80-beep" target="_blank" rel="noopener" class="btn btn-ghost">⌘ <span data-i18n="btnGitHub">Visit GitHub Profile</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Ahmed Samir Abou Elnaga — Port Said, Egypt · Built for Recruiters, Tech Leads &amp; Maritime/Logistics Partners.
+    </div>
+  </footer>
+
+  <!-- PROJECT / CERTIFICATE MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "scorpion-studio",
+        cat: "scorpion",
+        logo: "assets/scorpion_logo.png",
+        title: "Scorpion Studio — Offline Media, Video, TTS & Photo AI Studio",
+        titleAr: "Scorpion Studio — استوديو الميديا والفيديو والصوت والصور أوفلاين",
+        summary: "Standalone Windows desktop studio built with Flutter + native C++ WinRT for hardware MP4 compression, 99+ language offline STT, multilingual TTS-to-Video, and Photo Retouch.",
+        summaryAr: "استوديو ويندوز متكامل أوفلاين مبني بـ Flutter + C++ WinRT لضغط الفيديو بكارت الشاشة، تفريغ الصوت لـ 99+ لغة، تحويل النص لفيديو HD، وتعديل الصور.",
+        tags: ["Flutter", "C++ WinRT", "H.264/HEVC", "Offline STT/TTS", "Photo AI"],
+        highlights: [
+          "Hardware-accelerated offline MP4 (H.264/HEVC) compression with automatic target-MB bitrate calculation.",
+          "Offline Speech-to-Text supporting 99+ languages with waveform VAD and SRT/VTT/TXT subtitle export.",
+          "Multilingual Text-to-Speech exporting MP3 audio or multi-slide HD MP4 videos with storyboard preview.",
+          "Integrated Photo Retouch Studio: offline spot healing, skin smoothing, background replacement/bokeh blur & text overlays."
+        ]
+      },
+      {
+        id: "scorpion-sync",
+        cat: "scorpion",
+        logo: "assets/scorpion_logo.png",
+        title: "Scorpion Sync — Smart Backup, Disk/USB Health Guard & Repair Center",
+        titleAr: "Scorpion Sync — النسخ الاحتياطي الذكي وفحص صحة الهارد والفلاشات",
+        summary: "Native Windows backup and storage diagnostic application combining Flutter with a C++ Win32 IOCTL telemetry bridge, S.M.A.R.T. monitoring, and Repair Center.",
+        summaryAr: "برنامج نسخ احتياطي ذكي وفحص صحة الهاردات والـ NVMe والفلاشات عبر C++ Win32 IOCTL مع مركز إصلاح متكامل.",
+        tags: ["Flutter", "C++ Win32 IOCTL", "S.M.A.R.T.", "SHA-256", "Auto-Backup"],
+        highlights: [
+          "Delta incremental backups, versioned Safe Mirror (_Archive protection), ZIP snapshots with retention & USB plug-in triggers.",
+          "Full HDD/SSD/NVMe S.M.A.R.T. telemetry (temperature, wear, bad sectors) + sequential read/write benchmarking.",
+          "SHA-256 fake-capacity USB flash detector verifying real physical NAND storage.",
+          "Integrated Repair Center: CHKDSK /F & /R bad-sector isolation, USB shortcut-virus unhide, SSD TRIM/Defrag, SFC & Safe Eject."
+        ]
+      },
+      {
+        id: "scorpion-docvault",
+        cat: "scorpion",
+        logo: "assets/scorpion_logo.png",
+        title: "Scorpion DocVault — Offline Bilingual (AR/EN) AI OCR & Archiver",
+        titleAr: "Scorpion DocVault — الأرشفة والبحث الذكي وOCR عربي/إنجليزي أوفلاين",
+        summary: "100% offline Windows document intelligence app using C++ WinRT OCR & PDF rendering to extract invoice/AWB fields and export styled RTL Excel workbooks.",
+        summaryAr: "نظام أرشفة وقراءة فواتير وبوليصات شحن عربي وإنجليزي 100% أوفلاين مع بحث لحظي وتصدير شيت Excel منسق بمعادلات SUM.",
+        tags: ["Flutter", "C++ WinRT OCR", "PDF", "Ollama", "Excel .xlsx"],
+        highlights: [
+          "Drag-and-drop batch OCR for hundreds of multi-page PDFs, images, and .docx files using Windows.Media.Ocr & Windows.Data.Pdf.",
+          "Automatic extraction of entity name, date, total amount, invoice/AWB ID, tax ID, and phone number + optional local Ollama.",
+          "Arabic-normalized instant full-text search (احمد matches أحمد, 14750 matches ١٤٬٧٥٠) with SHA-256 deduplication.",
+          "1-click export to styled RTL Microsoft Excel (.xlsx) workbooks with live =SUM() formulas and category summary sheet."
+        ]
+      },
+      {
+        id: "scorpion-transfer",
+        cat: "scorpion",
+        logo: "assets/scorpion_logo.png",
+        title: "Scorpion Transfer v3.0 — Encrypted File Transfer & Remote Suite",
+        titleAr: "Scorpion Transfer v3.0 — نقل الملفات المشفر والتحكم عن بُعد",
+        summary: "Cross-platform transfer & device control ecosystem across Windows, Android, and Zero-Install iPhone QR Web Portal with AES-256-GCM & UDP LAN Radar.",
+        summaryAr: "منظومة نقل ملفات فائق السرعة وتشفير AES-256-GCM بين ويندوز وأندرويد وآيفون عبر QR بدون تطبيق، مع شاشة حية ونفق Cloudflare.",
+        tags: ["Flutter", "AES-256-GCM", "UDP Radar", "Cloudflare Tunnel", "QR Portal"],
+        highlights: [
+          "End-to-end AES-256-GCM authenticated encryption + pause/resume chunked transfers with SHA-256 verification.",
+          "Offline UDP Wi-Fi/Hotspot Radar discovery for full-bandwidth LAN transfers + 1-click Cloudflare Quick Tunnels.",
+          "Zero-install responsive iPhone QR Web Portal supporting Safari upload/download, clipboard sync & media streaming.",
+          "Remote File Explorer, Live MJPEG Screen View, Windows Shell Explorer integration & bilingual AR/EN UI."
+        ]
+      },
+      {
+        id: "scorpion-cyber",
+        cat: "scorpion",
+        logo: "assets/scorpion_logo.png",
+        title: "Scorpion Cyber (NetRadar CyberCommand) — Network & Cafe Suite",
+        titleAr: "Scorpion Cyber — إدارة شبكات ومقاهي الألعاب والرادار الشبكي",
+        summary: "Dual-edition Windows Admin Cashier Console + Locked Client Agent with live QR mobile dashboard, POS billing, LAN intruder radar & Wake-on-LAN.",
+        summaryAr: "نظام متكامل بنسختين (أدمن + عميل مقفول) لإدارة أجهزة الكمبيوتر والبلايستيشن والكافيتريا وكشف المتطفلين على الشبكة.",
+        tags: ["Windows Desktop", "LAN Radar", "POS Billing", "Wake-on-LAN", "QR Console"],
+        highlights: [
+          "Automated PC & PlayStation session billing (timed & open modes) with integrated cafeteria POS.",
+          "Locked client screen overlay with floating game countdown timer and remote Wake-on-LAN / shutdown.",
+          "Live LAN device & intruder radar plus automated Excel shift/financial reporting."
+        ]
+      },
+      {
+        id: "drop-asi",
+        cat: "desktop",
+        icon: "🔌",
+        title: "DROP ASI PRO v2.0 — 6-Way USB Transfer & Diagnostics Utility",
+        titleAr: "DROP ASI PRO v2.0 — نقل الملفات المباشر عبر USB بين آيفون وأندرويد وويندوز",
+        summary: "Native .NET 8 C# WPF desktop utility for 6-way bidirectional USB transfer across iOS, Android, and PC with AFC, ADB, FFmpeg remuxing & diagnostics.",
+        summaryAr: "برنامج ويندوز أصلي (.NET 8 C# WPF) لنقل الصور والفيديو والمستندات عبر USB بـ 6 اتجاهات بين آيفون وأندرويد وويندوز بدون إنترنت.",
+        tags: [".NET 8", "C# WPF", "AFC (iOS)", "ADB (Android)", "FFmpeg"],
+        highlights: [
+          "Direct USB access to iPhone (AFC / usbmuxd) and Android (ADB) without iTunes or cloud uploads.",
+          "Automated HEIC-to-JPG conversion & lossless MOV-to-MP4 remuxing (-c copy) preserving EXIF timestamps.",
+          "Duplicate detection, live screen mirroring, and phone battery/hardware diagnostic telemetry."
+        ]
+      },
+      {
+        id: "pc-check-pro",
+        cat: "desktop",
+        icon: "🩺",
+        title: "PC Check Pro — Portable Single-EXE Hardware Diagnostic Suite",
+        titleAr: "PC Check Pro — فحص شامل لهاردوير اللابتوب والكمبيوتر من فلاشة",
+        summary: "Zero-install single-EXE portable Windows diagnostic tool running offline from USB for NVMe/SSD S.M.A.R.T., 4K IOPS benchmarking, battery wear & thermals.",
+        summaryAr: "أداة فحص هاردوير محمولة في ملف EXE واحد أوفلاين لفحص صحة الـ NVMe/SSD، البطارية، دورات الشحن، وسرعة القراءة والكتابة.",
+        tags: ["Single-EXE", "S.M.A.R.T. & TBW", "4K IOPS", "Battery Wear", "Multi-Lang"],
+        highlights: [
+          "Zero-installation portable executable engineered to run directly off a technician’s USB flash drive.",
+          "NVMe/SSD/HDD S.M.A.R.T. & TBW health inspection + sequential and 4K IOPS speed benchmarking.",
+          "Laptop battery design vs. actual capacity & cycle-count analysis alongside CPU/RAM/GPU thermal telemetry."
+        ]
+      },
+      {
+        id: "mini-adobe",
+        cat: "desktop",
+        icon: "🎨",
+        title: "Mini-Adobe Studio — Ultra-Lightweight (~210 KB) Offline Toolkit",
+        titleAr: "Mini-Adobe Studio — حزمة الصور والـ PDF فائقة الخفة (~210 KB)",
+        summary: "Ultra-compact (~210 KB), 100% offline Windows productivity suite with Arabic RTL dark UI combining Passport Photo, A4 ID Formatter, PDF Studio & E-Commerce Batch Processor.",
+        summaryAr: "أداة ويندوز مكتبية خفيفة جداً (~210 كيلوبايت) أوفلاين لصور 4x6، تجهيز بطاقات التصاريح A4، تعديل الـ PDF، ومعالجة صور المنتجات بالجملة.",
+        tags: ["~210 KB", "100% Offline", "Arabic RTL", "PDF Studio", "Batch Image"],
+        highlights: [
+          "4 focused tools in an ultra-tiny ~210 KB footprint with zero internet or runtime bloat.",
+          "Passport/4x6 Photo Studio, ID Card Front/Back A4 Permit Formatter, Arabic PDF Studio & E-Commerce Batch Processor."
+        ]
+      },
+      {
+        id: "sealandx-inspection",
+        cat: "maritime",
+        icon: "🚢",
+        title: "SealandX Inspection Empty Container App",
+        titleAr: "تطبيق SealandX لفحص الحاويات الفارغة",
+        summary: "Field mobile inspection app powered by REST APIs enabling inspectors to verify structural integrity, log photo defects, and cut manual paperwork by 60%+.",
+        summaryAr: "تطبيق ميداني لفاحصي الحاويات لتسجيل العيوب بالصور وإصدار تقارير فحص رقمية فورية عبر REST APIs مما خفض الورقيات بأكثر من 60%.",
+        tags: ["Mobile App", "REST APIs", "Field Inspection", "Maritime"],
+        highlights: [
+          "Structured IICL-aligned container structural inspection checklists with instant photo defect capture.",
+          "Offline-resilient field capture syncing directly to management databases, cutting manual paperwork by over 60%."
+        ]
+      },
+      {
+        id: "sealandx-export-lcl",
+        cat: "maritime",
+        icon: "📦",
+        title: "Export Container & LCL Management System (SealandX)",
+        titleAr: "منظومة إدارة حاويات التصدير والـ LCL (SealandX)",
+        summary: "Multi-platform mobile & web tracking suite for export container flows and LCL consolidation with Firebase/Sheets sync and ML Kit OCR scanning.",
+        summaryAr: "تطبيق موبايل وويب لمتابعة حاويات التصدير وتجميع الشحنات الجزئية LCL مع مسح رقم الحاوية بالكاميرا (ML Kit OCR) ومزامنة لحظية.",
+        tags: ["Flutter", "Firebase", "ML Kit OCR", "Google Sheets", "LCL / Export"],
+        highlights: [
+          "On-device ML Kit OCR + ISO 6346 pattern parsing for 1-second container ID capture in outdoor depots.",
+          "Live consolidation & export status tracking synchronized across Firebase and Google Sheets."
+        ]
+      },
+      {
+        id: "extra-lashing",
+        cat: "maritime",
+        icon: "⛓️",
+        title: "Extra Lashing & Container Securing Certificate App",
+        titleAr: "نظام شهادات تثبيت وتربيط الحاويات البحرية (Lashing Certificate)",
+        summary: "Maritime safety & certification app for Windows and mobile automating official container lashing and cargo securing PDF certificates.",
+        summaryAr: "تطبيق للويندوز والموبايل لتوثيق عمليات تربيط وتثبيت البضائع وإصدار شهادات Lashing PDF معتمدة وفق معايير السلامة البحرية.",
+        tags: ["Windows & Mobile", "PDF Generation", "Maritime Safety", "Certification"],
+        highlights: [
+          "Documents cargo securing protocols, lashing materials, inspector sign-offs, and photo proof.",
+          "One-click generation of print-ready official Lashing Certificates compliant with maritime standards."
+        ]
+      },
+      {
+        id: "sealandx-clean-portal",
+        cat: "maritime",
+        icon: "🌐",
+        title: "SealandX Clean Container & Corporate Operations Web Portal",
+        titleAr: "منظومة تنظيف الحاويات وبوابة إدارة عمليات SealandX",
+        summary: "Operational workflow app + central React.js/Node.js web platform scheduling container washing/sanitization cycles and unifying multi-app monitoring.",
+        summaryAr: "تطبيق متابعة غسيل وتطهير الحاويات + لوحة تحكم ويب مركزية بـ React.js وNode.js لربط ومراقبة جميع تطبيقات SealandX.",
+        tags: ["React.js", "Node.js", "Databases", "Web Portal", "Container Cleaning"],
+        highlights: [
+          "Schedules and verifies container washing, chemical cleaning, and pre-release sanitization cycles.",
+          "Centralized administrative web dashboard providing live operations monitoring and multi-app data sync."
+        ]
+      },
+      {
+        id: "pscch-system",
+        cat: "maritime",
+        icon: "🏗️",
+        title: "PSCCH — Container Maintenance, Inspection & Inventory System",
+        titleAr: "PSCCH — نظام صيانة وفحص وجرد الحاويات (بورسعيد لتداول الحاويات)",
+        summary: "Container maintenance, inspection, and inventory application supporting vessel discharge/load tracking and reporting for Port Said Container & Cargo Handling.",
+        summaryAr: "تطبيق صيانة وفحص وجرد الحاويات وتتبع الشحن والتفريغ وإصدار التقارير التشغيلية لبيئة عمل بورسعيد لتداول الحاويات.",
+        tags: ["Maritime Logistics", "Vessel Tracking", "Maintenance", "Reporting"],
+        highlights: [
+          "Tracks vessel discharge/load events, structural repair workflows, and depot container inventory.",
+          "Automates operational reporting tailored for Port Said Container & Cargo Handling workflows."
+        ]
+      },
+      {
+        id: "jana-inventory",
+        cat: "maritime",
+        icon: "📋",
+        title: "Smart Inventory & JANA STAR Field Inspection Suite",
+        titleAr: "نظام المخازن الذكي وتطبيق الفحص الميداني JANA STAR",
+        summary: "Cross-platform warehouse inventory system (Flutter + Python) alongside JANA STAR multi-platform inspection app synced automatically with Google Sheets.",
+        summaryAr: "نظام جرد ومخازن (Flutter + Python) بجانب تطبيق JANA STAR متعدد المنصات للفحص الميداني المربوط تلقائياً بـ Google Sheets.",
+        tags: ["Flutter", "Python", "Google Apps Script", "Barcode", "Sheets Sync"],
+        highlights: [
+          "Smart Inventory: barcode/item lookup, stock movements, and automated warehouse reports.",
+          "JANA STAR: Android, Windows & Web field inspection workflows synced in real time with Google Sheets."
+        ]
+      },
+      {
+        id: "line-land",
+        cat: "data",
+        icon: "🚚",
+        title: "LINE LAND — Delivery Operations & Proof-of-Delivery (POD) System",
+        titleAr: "LINE LAND — منصة إدارة مكاتب الشحن وتأكيد التسليم (POD)",
+        summary: "Production courier & delivery platform (Android APK + Web Dashboard) powered by Flutter, Firebase, and automated Google Drive PDF archiving.",
+        summaryAr: "منظومة شحن وتوصيل (أندرويد + لوحة تحكم ويب) بـ Flutter وFirebase لتوزيع الشحنات، تتبع المناديب، إثبات التسليم، والتقفيل اليومي.",
+        tags: ["Flutter", "Firebase", "Web Dashboard", "Google Drive PDF", "POD"],
+        highlights: [
+          "End-to-end shipment lifecycle (Dispatched -> In Transit -> Delivered/Returned) with real-time Firebase sync.",
+          "Digital Proof-of-Delivery confirmation, driver daily settlements, and automatic Google Drive PDF archiving."
+        ]
+      },
+      {
+        id: "web-scraping-studio",
+        cat: "data",
+        icon: "🕷️",
+        title: "Web Scraping Studio 2026 — Native Desktop Data Extraction Suite",
+        titleAr: "Web Scraping Studio 2026 — استوديو استخراج وتنظيف البيانات",
+        summary: "Native Windows desktop scraping & smart filtering studio built with Python and PyQt6 with preset pipelines and export to Excel, CSV, JSON & SQLite.",
+        summaryAr: "برنامج ويندوز أصلي بـ Python وPyQt6 لاستخراج وتصفية البيانات آلياً وتصديرها إلى Excel وCSV وJSON وSQLite.",
+        tags: ["Python", "PyQt6", "Pandas", "SQLite", "Data Extraction"],
+        highlights: [
+          "Multi-threaded QThread/QRunnable extraction pipelines keeping the PyQt6 desktop UI completely responsive.",
+          "Preset workflows, smart regex/Pandas data cleaning, and 1-click export to Excel, CSV, JSON, and SQLite."
+        ]
+      }
+    ];
+
+    const I18N = {
+      en: {
+        brand: "Ahmed Abou Elnaga",
+        navProjects: "Projects", navServices: "Services", navExp: "Experience", navSkills: "Skills", navCerts: "Certifications", navContact: "Contact",
+        btnCV: "Download CV",
+        status: "Open to Work · On-site · Hybrid · Remote",
+        heroName: "Ahmed Samir Abou Elnaga",
+        heroRole: "Software, Mobile & Windows Desktop Developer · Maritime & Logistics Tech · Offline AI Systems",
+        heroBio: "I architect and ship production-grade Windows Desktop, Android, iOS Web Portal, and Web applications using Flutter, native C++ (WinRT/Win32), C# (.NET 8 WPF), Python, and React/Node.js — bridging real-world Maritime/Port Logistics operations with fast, hardware-accelerated software that cut manual paperwork by over 60%.",
+        btnDownloadCV: "Download ATS CV (PDF)", btnExplore: "Explore 16 Projects", btnWhatsApp: "WhatsApp",
+        loc: "Port Said, Egypt", eduShort: "B.Sc. BIS — Raya Academy",
+        cardName: "Ahmed Abou Elnaga", cardRole: "IT Specialist & Software Developer @ SealandX",
+        stat1: "Production Apps Shipped", stat2: "Manual Paperwork Reduced", stat3: "Offline Native AI & OS Engines", stat4: "Google Cloud · OpenAI · IBM Certs",
+        projEyebrow: "FEATURED PORTFOLIO", projTitle: "All 16 Production Projects",
+        projSub: "Click any project to inspect its architecture, engineering highlights, and business impact. Commercial & enterprise source repositories are kept private for IP protection; live demos are available upon request.",
+        tabAll: "All (16)", tabScorpion: "Scorpion Suite (5)", tabDesktop: "Desktop & Hardware (3)", tabMaritime: "Maritime & Port Tech (6)", tabData: "Delivery & Data (2)",
+        svcEyebrow: "WHAT I DELIVER", svcTitle: "Engineering & Consulting Services",
+        s1t: "Windows Desktop & Native Systems", s1d: "High-performance offline Windows software using Flutter + C++ (WinRT/Win32 IOCTL), C# (.NET 8 WPF), and Python PyQt6.",
+        s2t: "Cross-Platform Mobile & Web Apps", s2d: "End-to-end Android, Web Dashboard, and Zero-Install iOS Web Portal applications with Flutter, React.js, Node.js, REST APIs, and Firebase.",
+        s3t: "Maritime, Port & Logistics Digitization", s3d: "Container inspection, LCL/Export tracking, ISO 6346 OCR scanning, lashing certificates, cleaning workflows, and courier POD platforms.",
+        s4t: "Offline AI, Security & IT Infrastructure", s4d: "Arabic/English WinRT OCR, AES-256-GCM encryption, automated backup/S.M.A.R.T. health systems, data dashboards, and corporate IT administration.",
+        expEyebrow: "CAREER TIMELINE", expTitle: "Work Experience",
+        e1r: "IT Specialist & Software Developer", e1b1: "Architected, developed, and deployed a full suite of customized mobile, desktop, and web applications digitizing maritime depot, container inspection, export, LCL, cleaning, and lashing operations.", e1b2: "Integrated field data collection with Firebase, Google Sheets, and internal databases — automating reporting workflows and reducing manual paperwork by over 60%.", e1b3: "Manage corporate IT infrastructure, internal networks, automated backups, endpoint security, and role-based user access ensuring high operational uptime.",
+        e2r: "Permits & Customs Clearance Manager", e2b1: "Directed the permits department end-to-end, overseeing issuance of operational, security, and port regulatory clearances.", e2b2: "Supervised customs clearance operations while enforcing strict compliance with maritime, port authority, and customs regulations.", e2b3: "Coordinated directly with shipping lines, customs authorities, and port agencies to eliminate bottlenecks and expedite cargo release.",
+        e3r: "Software & Accounting Specialist", e3b1: "Administered internal business management software and streamlined digital document control workflows.", e3b2: "Built automated Excel financial reporting and data visualization tools supporting management decisions.",
+        e4r: "Accountant", e4b1: "Managed accounting ledgers, financial statements, tax filings, and reconciliations using QuickBooks and Microsoft Excel.",
+        skEyebrow: "TECHNICAL ARSENAL", skTitle: "Technical & Operational Skills",
+        sk1: "Desktop & Mobile Engineering", sk2: "Web, Backend & Databases", sk3: "Offline AI, Media & Data", sk4: "Security, Diagnostics & IT Ops", sk5: "Maritime & Logistics Domain",
+        eduEyebrow: "CREDENTIALS", eduTitle: "Education & Verified Certifications",
+        degLbl: "ACADEMIC DEGREE", degName: "B.Sc. in Administrative Information Systems (BIS)", degSchool: "Raya Higher Institute for Management & Foreign Trade (Raya Academy)", degDate: "Graduated May 2023 · Egypt",
+        featCertLbl: "FEATURED CREDENTIAL", btnViewCert: "View Certificate Image",
+        cntEyebrow: "LET’S WORK TOGETHER", cntTitle: "Ready to Build High-Impact Software Together?",
+        cntSub: "Open to full-time Software Engineering, Flutter/Desktop Development, Maritime Logistics Tech, and IT/Data Systems roles — as well as specialized consulting projects (On-site, Hybrid, or Remote).",
+        btnDownloadCV2: "Download Final ATS CV (PDF)", btnGitHub: "Visit GitHub Profile",
+        detailsBtn: "Architecture & Details", privNote: "🔒 Private Repo · Demo on Request",
+        searchPh: "Search projects, Flutter, C++, OCR..."
+      },
+      ar: {
+        brand: "أحمد أبو النجا",
+        navProjects: "المشاريع", navServices: "الخدمات", navExp: "الخبرات", navSkills: "المهارات", navCerts: "الشهادات", navContact: "تواصل معي",
+        btnCV: "تحميل الـ CV",
+        status: "متاح للعمل · حضوري · هجين · عن بُعد",
+        heroName: "أحمد سمير أبو النجا",
+        heroRole: "مطور برمجيات وتطبيقات موبايل وويندوز ديسكتوب · تقنيات الموانئ واللوجستيات · أنظمة ذكاء اصطناعي أوفلاين",
+        heroBio: "أصمم وأبني تطبيقات إنتاجية متكاملة لويندوز ديسكتوب، أندرويد، بوابات ويب للآيفون، والويب باستخدام Flutter وC++ الأصلي (WinRT/Win32) وC# (.NET 8 WPF) وPython وReact/Node.js — أجمع بين خبرة عمليات الموانئ واللوجستيات البحرية والهندسة البرمجية لخفض العمل الورقي بأكثر من 60%.",
+        btnDownloadCV: "تحميل الـ CV المتوافق مع ATS", btnExplore: "استكشف الـ 16 مشروعاً", btnWhatsApp: "واتساب",
+        loc: "بورسعيد، مصر", eduShort: "بكالوريوس نظم معلومات إدارية — أكاديمية راية",
+        cardName: "أحمد أبو النجا", cardRole: "أخصائي IT ومطور برمجيات @ SealandX",
+        stat1: "تطبيقاً إنتاجياً منجزاً", stat2: "تخفيض العمل الورقي اليدوي", stat3: "محركات ذكاء اصطناعي ونظام أوفلاين", stat4: "شهادات Google Cloud وOpenAI وIBM",
+        projEyebrow: "معرض الأعمال الكامل", projTitle: "جميع المشاريع الـ 16",
+        projSub: "اضغط على أي مشروع لعرض تفاصيله المعمارية ومميزاته التقنية. الكود المصدري للمنتجات التجارية محفوظ كـ Private لحماية الملكية الفكرية، والعرض الحي (Demo) متاح عند المقابلة.",
+        tabAll: "الكل (16)", tabScorpion: "حزمة Scorpion (5)", tabDesktop: "سطح المكتب والهاردوير (3)", tabMaritime: "الموانئ واللوجستيات (6)", tabData: "الشحن والبيانات (2)",
+        svcEyebrow: "الخدمات التي أقدمها", svcTitle: "الخدمات البرمجية والاستشارية",
+        s1t: "تطبيقات ويندوز ديسكتوب والأنظمة الأصلية", s1d: "برامج ويندوز فائقة السرعة أوفلاين باستخدام Flutter + C++ (WinRT/Win32 IOCTL) وC# (.NET 8 WPF) وPython PyQt6.",
+        s2t: "تطبيقات الموبايل والويب متعددة المنصات", s2d: "تطبيقات أندرويد ولوحات تحكم ويب وبوابات QR للآيفون باستخدام Flutter وReact.js وNode.js وREST APIs وFirebase.",
+        s3t: "التحول الرقمي للموانئ واللوجستيات البحرية", s3d: "فحص الحاويات، تتبع التصدير والـ LCL، قراءة أرقام الحاويات ISO 6346 بالـ OCR، شهادات التربيط Lashing، وتطبيقات الشحن POD.",
+        s4t: "الذكاء الاصطناعي الأوفلاين والأمن والبنية التحتية", s4d: "OCR عربي/إنجليزي أوفلاين، تشفير AES-256-GCM، أنظمة النسخ الاحتياطي وفحص الهاردات S.M.A.R.T.، وإدارة شبكات وIT الشركات.",
+        expEyebrow: "المسيرة المهنية", expTitle: "الخبرات العملية",
+        e1r: "أخصائي تكنولوجيا معلومات ومطور برمجيات", e1b1: "تصميم وتطوير ونشر حزمة متكاملة من تطبيقات الموبايل والديسكتوب والويب لرقمنة فحص الحاويات، التصدير، الـ LCL، الغسيل، وشهادات التربيط.", e1b2: "ربط تجميع البيانات الميدانية مع Firebase وGoogle Sheets وقواعد البيانات الداخلية مما خفض العمل الورقي اليدوي بأكثر من 60%.", e1b3: "إدارة البنية التحتية للـ IT، الشبكات الداخلية، النسخ الاحتياطي التلقائي، أمن الأجهزة، وصلاحيات المستخدمين.",
+        e2r: "مدير التصاريح والتخليص الجمركي", e2b1: "إدارة قسم التصاريح بالكامل والإشراف على استخراج التصاريح التشغيلية والأمنية وتصاريح الموانئ.", e2b2: "الإشراف على عمليات التخليص الجمركي وضمان الامتثال الكامل للوائح الموانئ والجمارك البحرية.", e2b3: "التنسيق المباشر مع الخطوط الملاحية والهيئات الجمركية لتسريع الإفراج عن الشحنات وتذليل المعوقات.",
+        e3r: "أخصائي برمجيات ومحاسبة", e3b1: "إدارة أنظمة الأعمال الداخلية وتنظيم دورة الأرشفة والمستندات الرقمية.", e3b2: "بناء تقارير ولوحات تحليل مالي مؤتمتة بـ Excel لدعم قرارات الإدارة.",
+        e4r: "محاسب", e4b1: "إدارة الدفاتر المحاسبية والقوائم المالية والإقرارات الضريبية باستخدام QuickBooks وMicrosoft Excel.",
+        skEyebrow: "المهارات التقنية والعملية", skTitle: "التقنيات والخبرات الأساسية",
+        sk1: "هندسة سطح المكتب والموبايل", sk2: "الويب والخوادم وقواعد البيانات", sk3: "الذكاء الاصطناعي الأوفلاين والبيانات", sk4: "الأمان والفحص وإدارة الـ IT", sk5: "عمليات الموانئ واللوجستيات",
+        eduEyebrow: "التعليم والشهادات", eduTitle: "المؤهل الأكاديمي والشهادات المعتمدة",
+        degLbl: "المؤهل الجامعي", degName: "بكالوريوس نظم المعلومات الإدارية (BIS)", degSchool: "معهد راية العالي للإدارة والتجارة الخارجية (أكاديمية راية)", degDate: "تخرج مايو 2023 · مصر",
+        featCertLbl: "شهادة مميزة موثّقة", btnViewCert: "عرض صورة الشهادة",
+        cntEyebrow: "تواصل معي الآن", cntTitle: "جاهز نشتغل سوا على مشروعك أو انضم لفريقك التقني؟",
+        cntSub: "متاح لفرص العمل بدوام كامل أو تعاقد في هندسة البرمجيات وتطوير Flutter/Desktop وتقنيات الموانئ واللوجستيات وأنظمة الـ IT والبيانات (حضوري، هجين، أو عن بُعد).",
+        btnDownloadCV2: "تحميل الـ CV النهائي (PDF)", btnGitHub: "زيارة حساب GitHub",
+        detailsBtn: "التفاصيل والمعمارية", privNote: "🔒 كود خاص · عرض حي عند الطلب",
+        searchPh: "ابحث في المشاريع، Flutter، C++، OCR..."
+      }
+    };
+
+    let lang = "en";
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("projectsGrid");
+    const searchInput = document.getElementById("projectSearch");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalBody = document.getElementById("modalBody");
+
+    function catClass(cat) {
+      return cat === "scorpion" ? "cat-scorpion" : cat === "desktop" ? "cat-desktop" : cat === "maritime" ? "cat-maritime" : "cat-data";
+    }
+    function catLabel(cat) {
+      if (lang === "ar") {
+        return cat === "scorpion" ? "حزمة Scorpion" : cat === "desktop" ? "سطح مكتب" : cat === "maritime" ? "موانئ ولوجستيات" : "شحن وبيانات";
+      }
+      return cat === "scorpion" ? "Scorpion Suite" : cat === "desktop" ? "Desktop Tool" : cat === "maritime" ? "Maritime Tech" : "Delivery & Data";
+    }
+
+    function renderProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PROJECTS.filter(p => {
+        const matchCat = currentFilter === "all" || p.cat === currentFilter;
+        const hay = `${p.title} ${p.titleAr} ${p.summary} ${p.summaryAr} ${p.tags.join(" ")}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+      const dict = I18N[lang];
+      grid.innerHTML = filtered.map(p => `
+        <article class="proj-card">
+          <div class="proj-top">
+            <div class="proj-icon">
+              ${p.logo ? `<img src="${p.logo}" alt="Scorpion Logo" />` : p.icon}
+            </div>
+            <span class="proj-cat ${catClass(p.cat)}">${catLabel(p.cat)}</span>
+          </div>
+          <h3 class="proj-title">${lang === "ar" ? p.titleAr : p.title}</h3>
+          <p class="proj-desc">${lang === "ar" ? p.summaryAr : p.summary}</p>
+          <div class="proj-tags">
+            ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <div class="proj-footer">
+            <span class="priv-note">${dict.privNote}</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openProject('${p.id}')">${dict.detailsBtn}</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.openProject = function(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      modalBody.innerHTML = `
+        <span class="proj-cat ${catClass(p.cat)}" style="display:inline-block;margin-bottom:10px;">${catLabel(p.cat)}</span>
+        <h3>${lang === "ar" ? p.titleAr : p.title}</h3>
+        <p>${lang === "ar" ? p.summaryAr : p.summary}</p>
+        <div class="proj-tags" style="margin-bottom:18px;">
+          ${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}
+        </div>
+        <div class="sec-eyebrow" style="margin-bottom:8px;">${lang === "ar" ? "أبرز المميزات والقرارات الهندسية" : "KEY CAPABILITIES & ENGINEERING HIGHLIGHTS"}</div>
+        <ul style="direction:ltr;text-align:left;">
+          ${p.highlights.map(h => `<li>${h}</li>`).join("")}
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+          <a href="https://wa.me/201553555992?text=${encodeURIComponent('Hi Ahmed, I would like to see a demo of: ' + p.title)}" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">💬 ${lang === "ar" ? "اطلب عرض حي (Demo) عبر واتساب" : "Request Live Demo on WhatsApp"}</a>
+          <a href="https://www.linkedin.com/in/ahmed-abou-elnaga-83b057351/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">in LinkedIn</a>
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+    };
+
+    document.getElementById("viewCertBtn").addEventListener("click", () => {
+      modalBody.innerHTML = `
+        <div class="sec-eyebrow">VERIFIED CREDENTIAL</div>
+        <h3>Google Cloud — Introduction to Generative AI</h3>
+        <p>Issued to <strong>Ahmed Samir Mohamed</strong> · Issue Date: December 2026 · Completion ID: <code>GC-GENAI-93821047</code></p>
+        <img class="cert-preview-img" src="assets/Google_Cloud_Intro_GenAI_Certificate.jpg" alt="Google Cloud Introduction to Generative AI Certificate" />
+      `;
+      modalBackdrop.classList.add("open");
+    });
+
+    function closeModal() { modalBackdrop.classList.remove("open"); }
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      searchInput.placeholder = dict.searchPh;
+      document.getElementById("langToggle").textContent = lang === "en" ? "عربي" : "EN";
+      renderProjects();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "ar" : "en";
+      applyLang();
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
